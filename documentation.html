@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TabSlate — Documentation &amp; Shortcuts</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      line-height: 1.55;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+    .doc-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+    }
+    .doc-brand {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .doc-brand span {
+      color: #60a5fa;
+    }
+    .back-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #3b82f6;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .back-btn:active { opacity: 0.85; }
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .card {
+      background: #162032;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    h1 {
+      font-size: 1.25rem;
+      color: #f8fafc;
+    }
+    h2 {
+      font-size: 1rem;
+      color: #60a5fa;
+      border-bottom: 1px solid #293548;
+      padding-bottom: 6px;
+    }
+    p, li {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+    ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    code {
+      font-family: "Courier New", Consolas, monospace;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #93c5fd;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+    pre {
+      font-family: "Courier New", Consolas, monospace;
+      background: #0b1120;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid #293548;
+    }
+    th {
+      color: #f8fafc;
+      background: #1e293b;
+      font-weight: 700;
+    }
+    td {
+      color: #cbd5e1;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #1d3557;
+      color: #93c5fd;
+      border: 1px solid #3b82f6;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="doc-topbar">
+    <div class="doc-brand">Quick<span>Pad</span> Documentation</div>
+    <a href="index.html" class="back-btn">&larr; Back to Editor</a>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <h1>Lightweight Open-Source Code &amp; Text Editor</h1>
+      <p>TabSlate is an open-source, zero-dependency browser editor engineered for low-powered devices and instant prototyping. Everything runs locally in your active tab's <code>sessionStorage</code> (capped at <strong>1.00 MB</strong> total) with virtualized line rendering and bounded undo history so entry-level phones and older hardware stay fast and responsive. Closing the tab clears your session workspace automatically.</p>
+      <ul>
+        <li><strong>Instant Prototyping:</strong> Create a file with its extension to get starter boilerplate, live syntax colors, and smart tab completions immediately.</li>
+        <li><strong>Low-Memory Footprint:</strong> Virtualized viewport line numbers, debounced session writes, and a 40-step undo stack keep RAM and CPU usage minimal.</li>
+        <li><strong>Ephemeral &amp; Private:</strong> Session files, view preferences, and custom snippets stay in memory for the current tab and disappear when closed.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Supported Languages &amp; File Extensions</h2>
+      <p>Syntax colors, autocomplete keywords, starter boilerplate, and bracket/indentation checks activate automatically from the file extension:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Language</th>
+              <th>Extensions</th>
+              <th>Built-In Assistance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>HTML</td><td><code>.html</code>, <code>.htm</code></td><td>Shorthand tag expansion, inline CSS/JS coloring, starter skeleton</td></tr>
+            <tr><td>CSS</td><td><code>.css</code>, <code>.scss</code></td><td>Property/method coloring (<code>calc()</code>, <code>var()</code>, <code>rgb()</code>), layout snippets</td></tr>
+            <tr><td>JavaScript</td><td><code>.js</code>, <code>.jsx</code>, <code>.ts</code>, <code>.mjs</code></td><td>Keywords, built-ins, callable functions, snippets</td></tr>
+            <tr><td>Python</td><td><code>.py</code>, <code>.pyw</code></td><td>Keywords, built-ins, tab-indentation warnings, snippets</td></tr>
+            <tr><td>C / C++</td><td><code>.c</code>, <code>.h</code>, <code>.cpp</code>, <code>.hpp</code></td><td>Preprocessor, STL/stdio types, snippets</td></tr>
+            <tr><td>Java</td><td><code>.java</code></td><td>Annotations, types, <code>psvm</code> / <code>sout</code> snippets</td></tr>
+            <tr><td>Rust</td><td><code>.rs</code></td><td>Macros (<code>println!</code>), lifetimes, attributes, snippets</td></tr>
+            <tr><td>C# &amp; Go</td><td><code>.cs</code>, <code>.go</code></td><td>Syntax highlighting &amp; bracket checking</td></tr>
+            <tr><td>JSON &amp; XML</td><td><code>.json</code>, <code>.xml</code>, <code>.svg</code></td><td>Single-pass key, tag, and entity highlighting</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Keyboard Shortcuts &amp; Smart Expansions</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Shortcut / Trigger</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Tab</code></td><td>Accept autocomplete, expand HTML shorthand/snippet, jump to next <code>$1</code> / <code>$0</code> placeholder, or insert 2 spaces</td></tr>
+            <tr><td><code>!</code> + <code>Tab</code> (HTML)</td><td>Generates a starter HTML5 document skeleton</td></tr>
+            <tr><td><code>h</code> + <code>Tab</code> (HTML)</td><td>Expands to <code>&lt;h1&gt;&lt;/h1&gt;</code> with cursor centered inside</td></tr>
+            <tr><td><code>ul&gt;li*3</code> + <code>Tab</code> (HTML)</td><td>Expands a nested list with 3 items and sequential cursor stops</td></tr>
+            <tr><td><code>pri</code> + <code>Tab</code> (Python)</td><td>Expands to <code>print()</code> with cursor inside <code>()</code></td></tr>
+            <tr><td><code>Ctrl + S</code></td><td>Download the active file to your device</td></tr>
+            <tr><td><code>Ctrl + F</code></td><td>Open Find &amp; Replace bar</td></tr>
+            <tr><td><code>Ctrl + Z</code> / <code>Ctrl + Y</code></td><td>Undo / Redo (up to 40 steps)</td></tr>
+            <tr><td><code>Ctrl + D</code> / <code>Ctrl + L</code></td><td>Duplicate current line / Select current line</td></tr>
+            <tr><td><code>Ctrl + N</code></td><td>Open New File modal (prompts for filename with extension)</td></tr>
+            <tr><td><code>Esc</code></td><td>Close modal, dismiss autocomplete, exit snippet stops, or close drawers</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>View Settings &amp; Mobile Touch Keybar</h2>
+      <ul>
+        <li><strong>View Preferences (<code>View</code>):</strong> Switch between Dark and Light themes, adjust editor font size (<code>11px</code>–<code>24px</code>), and toggle Word Wrap on or off.</li>
+        <li><span class="badge">Touch-Adaptive</span> On mobile and touch screens, the virtual modifier bar (<code>Ctrl</code>, <code>Esc</code>, <code>Tab</code>, <code>Undo</code>, <code>Redo</code>, <code>Find</code>, <code>Line</code>, <code>Dup</code>, <code>All</code>) docks directly above your on-screen keyboard and hides automatically on desktop screens.</li>
+        <li><strong>Single-Tap vs. Double-Tap Ctrl:</strong> Tap <code>Ctrl</code> once to arm it for the next key (<code>Ctrl *</code>); double-tap <code>Ctrl</code> to lock it (<code>Ctrl [LOCK]</code>).</li>
+        <li><strong>Scrollbar Strip:</strong> Drag the dedicated scrollbar above the bottom keybar to scroll through mobile action keys without accidental taps.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Custom Snippets (<code>snippets.js</code> &amp; Session Upload)</h2>
+      <p>Open <strong>Snippets</strong> in the toolbar to edit the active snippets JSON live, upload an alternate <code>.json</code> file into <code>sessionStorage</code>, or click <strong>Reset</strong> to restore the built-in definitions from <code>snippets.js</code>.</p>
+      <pre>{
+  "python": {
+    "pri": {
+      "prefix": "pri",
+      "description": "print()",
+      "body": "print($0)"
+    }
+  }
+}</pre>
+    </section>
+
+    <section class="card">
+      <h2>Project File Structure</h2>
+      <ul>
+        <li><code>index.html</code> &amp; <code>styles.css</code> — Responsive layout, themes, line gutter, modals, and mobile keyboard viewport docking.</li>
+        <li><code>highlighter.js</code> — Single-pass syntax highlighter for 12+ languages including JSON and XML.</li>
+        <li><code>snippets.js</code> — Built-in snippet definitions enclosed in <code>window.TABSLATE_SNIPPETS</code> for instant offline loading.</li>
+        <li><code>autocomplete.js</code> — Prefix suggestions, HTML shorthand expansion, tabstop navigation, auto-closing pairs, and bracket/indentation checks.</li>
+        <li><code>script.js</code> — Session file manager, bounded undo/redo history, search/replace, and input bindings.</li>
+        <li><code>documentation.html</code> — Open-source user guide and shortcut reference.</li>
+      </ul>
+    </section>
+
+  </main>
+
+</body>
+</html>
