@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content">
+  <title>TabSlate — Session Text Editor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="title-row">
+      <div id="fileName" class="doc-title" aria-label="Active file name">notes.txt</div>
+      <div class="title-actions">
+        <a href="documentation.html" class="btn" id="docsLinkBtn" title="Open TabSlate Documentation">Docs</a>
+        <button type="button" class="btn btn-primary" id="saveBtn" title="Download File (Ctrl+S)">Save</button>
+      </div>
+    </div>
+    <div class="actions-row">
+      <button type="button" class="btn" id="toggleFilesBtn" title="Manage Session Files">Files (1)</button>
+      <button type="button" class="btn" id="newFileBtn" title="Create New File">+ New</button>
+      <button type="button" class="btn" id="snippetsBtn" title="Manage & Edit Snippets">Snippets</button>
+      <button type="button" class="btn" id="viewPrefsBtn" title="Theme, Font Size & Word Wrap">View</button>
+      <label class="btn" title="Upload File">
+        Upload
+        <input type="file" id="openFile" accept=".txt,.md,.js,.jsx,.ts,.html,.htm,.css,.json,.py,.c,.h,.cpp,.hpp,.java,.rs,.cs,.go,.csv,.xml,.log,text/*" hidden>
+      </label>
+    </div>
+  </header>
+
+  <!-- View Preferences Bar (Theme, Font Size, Word Wrap) -->
+  <section class="view-bar" id="viewBar" aria-label="Editor view settings">
+    <div class="view-group">
+      <span class="view-label">Theme</span>
+      <button type="button" class="btn" id="themeToggleBtn" title="Switch Dark / Light Theme">Light</button>
+    </div>
+    <div class="view-group">
+      <span class="view-label">Size</span>
+      <button type="button" class="btn" id="fontDecBtn" title="Decrease Font Size">A-</button>
+      <span class="view-val" id="fontSizeVal">14px</span>
+      <button type="button" class="btn" id="fontIncBtn" title="Increase Font Size">A+</button>
+    </div>
+    <div class="view-group">
+      <span class="view-label">Wrap</span>
+      <button type="button" class="btn" id="wordWrapBtn" title="Toggle Word Wrapping">Off</button>
+    </div>
+  </section>
+
+  <!-- Session File Manager & Storage Limit Meter -->
+  <section class="file-drawer" id="fileDrawer">
+    <div class="quota-wrap">
+      <div class="quota-header">
+        <span>Session Storage (Clears when tab closes)</span>
+        <span id="quotaText">0 KB / 1.00 MB</span>
+      </div>
+      <div class="quota-bar"><div class="quota-fill" id="quotaFill"></div></div>
+    </div>
+    <div class="file-list" id="fileList"></div>
+  </section>
+
+  <!-- Find & Replace Bar -->
+  <div class="find-bar" id="findBar">
+    <input type="text" id="findInput" placeholder="Find...">
+    <input type="text" id="replaceInput" placeholder="Replace...">
+    <div class="find-actions">
+      <button type="button" class="btn" id="findNextBtn">Next</button>
+      <button type="button" class="btn" id="replaceAllBtn">Replace All</button>
+      <button type="button" class="btn" id="closeFindBtn">Esc</button>
+    </div>
+  </div>
+
+  <!-- Snippets Editor & Upload Drawer (Base snippets.js + Session Override) -->
+  <section class="snippets-drawer" id="snippetsDrawer" aria-label="Snippets manager">
+    <div class="snippets-header">
+      <span id="snippetsSourceLabel">Source: snippets.js</span>
+      <div class="snippets-tools">
+        <label class="btn" title="Upload custom snippets JSON">
+          Upload JSON
+          <input type="file" id="uploadSnippetsFile" accept=".json,application/json,text/*" hidden>
+        </label>
+        <button type="button" class="btn btn-primary" id="saveSnippetsBtn" title="Save snippets to session storage">Save Session</button>
+        <button type="button" class="btn" id="resetSnippetsBtn" title="Reset to default snippets.js">Reset</button>
+      </div>
+    </div>
+    <textarea id="snippetsEditor" class="snippets-editor" spellcheck="false" aria-label="Edit snippets JSON"></textarea>
+  </section>
+
+  <!-- Editor, Syntax Highlight Layer & Line Numbers -->
+  <div class="workspace">
+    <div class="gutter" id="gutter" aria-hidden="true"></div>
+    <div class="editor-stack" id="editorStack">
+      <pre class="highlight-layer" id="highlightLayer" aria-hidden="true"><code id="highlightCode"></code></pre>
+      <textarea id="editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="Type here... Ctrl+S (Download), Ctrl+F (Find), Ctrl+Z (Undo), Ctrl+N (New), Esc (Close)"></textarea>
+      <div class="ac-popup" id="acPopup" role="listbox" aria-label="Autocomplete suggestions"></div>
+    </div>
+  </div>
+
+  <!-- Unclosed Bracket & Indentation Issues Strip -->
+  <div class="issues-bar" id="issuesBar" role="region" aria-label="Bracket and indentation issues"></div>
+
+  <div class="statusbar">
+    <span id="stats">Ln 1, Col 1 | 0 B</span>
+    <span class="toast" id="toast"></span>
+  </div>
+
+  <!-- Dedicated Scrollbar Above Bottom Bar -->
+  <div class="keybar-scrollbar" id="keybarScrollbar" role="scrollbar" aria-controls="keybar" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Scroll bottom bar">
+    <div class="keybar-track" id="keybarTrack">
+      <div class="keybar-thumb" id="keybarThumb"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Ctrl & Esc Keybar (Scrollable via scrollbar above only) -->
+  <div class="keybar" id="keybar" role="toolbar" aria-label="Mobile modifier keys">
+    <button type="button" class="vkey" id="vCtrl">Ctrl</button>
+    <button type="button" class="vkey" id="vEsc">Esc</button>
+    <button type="button" class="vkey" id="vTab">Tab</button>
+    <button type="button" class="vkey" id="vUndo">Undo</button>
+    <button type="button" class="vkey" id="vRedo">Redo</button>
+    <button type="button" class="vkey" id="vFind">Find</button>
+    <button type="button" class="vkey" id="vLine">Line</button>
+    <button type="button" class="vkey" id="vDup">Dup</button>
+    <button type="button" class="vkey" id="vAll">All</button>
+  </div>
+
+  <!-- Overlay Modal (New File, Rename, Alerts) -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-msg" id="modalMsg"></div>
+      <div class="modal-input-wrap" id="modalInputWrap">
+        <input type="text" id="modalInput" class="modal-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <div class="modal-error" id="modalError"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="modalCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="modalConfirmBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="highlighter.js"></script>
+  <script src="snippets.js"></script>
+  <script src="autocomplete.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
